@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>פרסום בתוסף "מרכז הערוצים" - הזדמנות לחשיפה</title>
+    <!-- Prevents browser 404 errors looking for a favicon.ico -->
+    <link rel="icon" href="data:,">
     <!-- Tailwind CSS for rapid styling -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Heebo for clean, modern Hebrew typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Heebo for clean, Hebrew typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
     <script>
         tailwind.config = {
             theme: {
@@ -16,196 +19,349 @@
                         sans: ['Heebo', 'sans-serif'],
                     },
                     colors: {
-                        // Custom colors inspired by the provided image
-                        'brand-dark': '#0f1115',
+                        'brand-dark': '#090a0f',
+                        'brand-card': '#12141c',
                         'brand-gold': '#d4af37',
-                        'brand-gold-light': '#f3e5ab',
+                        'brand-gold-light': '#fdf2c8',
+                        'brand-gold-dark': '#aa8a29',
                         'brand-silver': '#a8b2c1',
                     },
                     backgroundImage: {
-                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'gold-gradient': 'linear-gradient(135deg, #d4af37 0%, #fdf2c8 50%, #aa8a29 100%)',
+                        'glass-gradient': 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)',
+                    },
+                    animation: {
+                        'shimmer': 'shimmer 2.5s infinite linear',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-fast': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blob': 'blob 15s infinite alternate',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, filter: 'brightness(1)' },
+                            '50%': { opacity: .7, filter: 'brightness(1.3)' }
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' }
+                        }
                     }
                 }
             }
         }
     </script>
+
     <style>
         body {
-            background-color: #0f1115;
+            background-color: #090a0f;
             color: #ffffff;
             font-family: 'Heebo', sans-serif;
-            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Subtle glowing text effect for main headings */
-        .glow-text {
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3), 0 0 20px rgba(212, 175, 55, 0.2);
+        /* Tech Grid Background */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
         }
 
-        /* Smooth reveal animation classes */
-        .fade-in-up {
+        /* Glowing text effects */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Advanced Reveal Animations */
+        .reveal {
             opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.8s ease-out forwards;
+            transform: translateY(40px) scale(0.95);
+            filter: blur(10px);
+            animation: revealAnim 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .delay-100 { animation-delay: 100ms; }
         .delay-200 { animation-delay: 200ms; }
         .delay-300 { animation-delay: 300ms; }
         .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
 
-        @keyframes fadeInUp {
+        @keyframes revealAnim {
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
+                filter: blur(0);
             }
         }
 
-        /* Floating animation for the hero image/illustration area */
-        .float-animation {
-            animation: float 6s ease-in-out infinite;
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
         }
 
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
+        /* Hover lift with glow */
+        .hover-glow-lift {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .hover-glow-lift:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.2);
         }
 
-        /* חוקי אנימציה חדשים שנוספו */
-        .pulse-glow {
-            animation: pulseGlow 2s infinite;
+        /* Shimmering Button Text */
+        .btn-shimmer-bg {
+            background-size: 200% auto;
+            background-image: linear-gradient(to right, #d4af37 0%, #fdf2c8 25%, #d4af37 50%, #aa8a29 100%);
+            transition: 0.5s;
         }
-        
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        .btn-shimmer-bg:hover {
+            background-position: right center;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
         }
 
-        .hover-lift {
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
-        }
-        
-        .hover-lift:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.3);
-            border-color: rgba(212, 175, 55, 0.4);
-        }
-        
-        .bg-animate {
-            animation: bgShift 15s ease-in-out infinite alternate;
-        }
-        
-        @keyframes bgShift {
-            0% { transform: scale(1) translate(0, 0); }
-            100% { transform: scale(1.1) translate(-30px, 30px); }
-        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #090a0f; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #fdf2c8; }
     </style>
 </head>
-<body class="min-h-screen relative overflow-hidden bg-brand-dark flex flex-col justify-between selection:bg-brand-gold selection:text-brand-dark">
 
-    <!-- Decorative background elements -->
-    <div class="absolute inset-0 z-0 opacity-30 pointer-events-none">
-        <div class="absolute top-[-10%] right-[-5%] w-[40rem] h-[40rem] bg-brand-gold rounded-full blur-[150px] mix-blend-screen opacity-20 bg-animate"></div>
-        <div class="absolute bottom-[-10%] left-[-5%] w-[30rem] h-[30rem] bg-brand-silver rounded-full blur-[120px] mix-blend-screen opacity-10 bg-animate" style="animation-delay: -7s;"></div>
+<body class="min-h-screen relative overflow-y-auto overflow-x-hidden flex flex-col justify-between selection:bg-brand-gold selection:text-brand-dark">
+
+    <!-- Animated Background Layers -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute inset-0 bg-grid opacity-40"></div>
+        <!-- Animated glowing blobs -->
+        <div class="absolute top-[-10%] right-[-10%] w-[45rem] h-[45rem] bg-brand-gold rounded-full blur-[160px] mix-blend-screen opacity-10 animate-blob"></div>
+        <div class="absolute bottom-[-20%] left-[-10%] w-[40rem] h-[40rem] bg-brand-silver rounded-full blur-[180px] mix-blend-screen opacity-[0.08] animate-blob" style="animation-delay: 2s; animation-duration: 20s;"></div>
+        <div class="absolute top-[40%] left-[20%] w-[30rem] h-[30rem] bg-brand-gold-dark rounded-full blur-[140px] mix-blend-screen opacity-10 animate-blob" style="animation-delay: 5s;"></div>
     </div>
 
-    <header class="relative z-10 p-6 md:p-8 flex justify-between items-center">
-        <div class="text-2xl font-bold text-brand-gold tracking-wider hover:scale-105 transition-transform duration-300 cursor-default">
-            מרכז <span class="text-white">הערוצים</span>
+    <!-- Sticky Glass Header -->
+    <header class="relative z-50 sticky top-0 w-full backdrop-blur-md bg-brand-dark/60 border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 md:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-default group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-gold to-brand-gold-dark flex items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.4)] group-hover:shadow-[0_0_25px_rgba(212,175,55,0.6)] transition-all duration-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brand-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                    </svg>
+                </div>
+                <div class="text-2xl font-black tracking-tight">
+                    <span class="text-white">מרכז</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-brand-gold-light">הערוצים</span>
+                </div>
+            </div>
+            
+            <a href="#contact" class="hidden md:flex items-center gap-2 glass-card px-6 py-2.5 rounded-full text-brand-gold-light hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 font-medium group text-sm border-brand-gold/30">
+                <span>צור קשר</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+            </a>
         </div>
-        <a href="#contact" class="hidden md:inline-block border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-dark hover:shadow-[0_0_15px_rgba(212,175,55,0.4)] transition-all duration-300 px-6 py-2 rounded-full font-medium">
-            צור קשר
-        </a>
     </header>
 
-    <main class="relative z-10 flex-grow flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 text-center max-w-5xl mx-auto w-full py-12">
+    <main class="relative z-10 flex-grow flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full py-16 md:py-24">
         
-        <!-- Badge -->
-        <div class="fade-in-up inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-brand-gold-light text-sm font-medium mb-8 backdrop-blur-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-gold" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.381z" clip-rule="evenodd" />
-            </svg>
-            הזדמנות חשיפה ממוקדת
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center w-full">
+            
+            <!-- Text Content -->
+            <div class="lg:col-span-7 flex flex-col items-start text-right">
+                
+                <!-- Premium Badge -->
+                <div class="reveal glass-card inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-brand-gold-light text-sm font-semibold mb-8 border-brand-gold/20 shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-gold opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-gold"></span>
+                    </span>
+                    הזדמנות חשיפה ממוקדת וחמה
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="reveal delay-100 text-5xl md:text-7xl font-black text-white mb-6 leading-[1.1]">
+                    רוצים לפרסם? <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold via-brand-gold-light to-brand-gold text-glow block mt-2">הגעתם למקום הנכון!</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="reveal delay-200 text-lg md:text-xl text-gray-400 max-w-2xl mb-10 leading-relaxed font-light">
+                    הגיעו ישירות למסכים של קהל יעד ממוקד ואיכותי דרך התוסף הפופולרי <strong class="text-white font-bold">"מרכז הערוצים"</strong>. המודעה שלכם תופיע ברגע הנכון, לצד עדכוני ההודעות והתוכן הרלוונטי ביותר.
+                </p>
+
+                <!-- Action buttons -->
+                <div id="contact" class="reveal delay-300 flex flex-col sm:flex-row gap-5 w-full justify-start items-stretch sm:items-center mb-8">
+                    
+                    <!-- Primary CTA -->
+                    <a href="mailto:mytovmail@gmail.com?subject=מתעניין בפרסום בתוסף מרכז הערוצים&body=שלום רב,%0D%0Aאשמח לקבל פרטים נוספים אודות אפשרויות הפרסום בתוסף 'מרכז הערוצים' ומחירי ההשקה.%0D%0A%0D%0Aשם:%0D%0Aטלפון:" 
+                       class="group relative inline-flex items-center justify-center px-8 py-4.5 font-bold text-brand-dark rounded-full overflow-hidden transition-all duration-500 text-center btn-shimmer-bg hover:scale-[1.02]">
+                        <span class="relative z-10 flex items-center justify-center gap-3 text-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>שלחו לי פרטים למייל</span>
+                        </span>
+                        <!-- Sweeping light effect inside button -->
+                        <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[150%] skew-x-[-20deg] group-hover:animate-shimmer"></div>
+                    </a>
+                    
+                    <!-- Secondary Info -->
+                    <div class="glass-card flex items-center justify-center px-6 py-4 rounded-full text-gray-300 text-sm md:text-base cursor-default hover:border-brand-gold/30 transition-colors">
+                        <span>או במייל:</span>
+                        <strong class="ml-2 mr-2 text-brand-gold-light select-all tracking-wide">mytovmail@gmail.com</strong>
+                    </div>
+                </div>
+                
+                <div class="reveal delay-400 flex items-center gap-4 text-sm text-gray-500 font-medium">
+                    <div class="flex -space-x-2 -space-x-reverse">
+                        <div class="w-8 h-8 rounded-full bg-gray-800 border-2 border-brand-dark flex items-center justify-center text-xs">🚀</div>
+                        <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-brand-dark flex items-center justify-center text-xs">📈</div>
+                        <div class="w-8 h-8 rounded-full bg-gray-600 border-2 border-brand-dark flex items-center justify-center text-xs">⭐</div>
+                    </div>
+                    <span>הצטרפו למפרסמים המרוצים שלנו</span>
+                </div>
+            </div>
+
+            <!-- Image / Visual Content -->
+            <div class="lg:col-span-5 flex justify-center items-center w-full reveal delay-300 relative perspective-1000">
+                <!-- Outer glow effect behind the image -->
+                <div class="absolute inset-0 bg-brand-gold/20 blur-[60px] rounded-full scale-75 animate-pulse-glow"></div>
+                
+                <div class="relative w-full max-w-md aspect-[4/5] glass-card rounded-3xl p-3 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] animate-float-slow group transform-gpu transition-transform duration-700 hover:rotate-y-6 hover:rotate-x-6 z-10">
+                    
+                    <!-- Inner border glow -->
+                    <div class="absolute inset-0 rounded-3xl border border-brand-gold/30 group-hover:border-brand-gold/60 transition-colors duration-500 pointer-events-none"></div>
+                    
+                    <!-- Direct display of the local image -->
+                    <img src="פרסומת לפירסום בתוסף 3.jpg" 
+                         alt="פרסומת לפירסום בתוסף מרכז הערוצים" 
+                         class="w-full h-full object-cover rounded-2xl relative z-0 transition-all duration-700 group-hover:scale-[1.02] group-hover:brightness-110"
+                         onerror="this.style.display='none'; document.getElementById('image-fallback').style.display='flex';">
+                    
+                    <!-- High-end Fallback if image is missing -->
+                    <div id="image-fallback" style="display: none;" class="w-full h-full flex-col justify-center items-center text-center p-8 bg-gradient-to-br from-brand-card to-[#0d0e14] rounded-2xl z-0 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9InJnYmEoMjEyLCAxNzUsIDU1LCAwLjEpIi8+PC9zdmc+')] opacity-50"></div>
+                        <div class="w-20 h-20 rounded-full bg-brand-gold/10 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(212,175,55,0.2)] animate-float-fast">
+                            <span class="text-4xl">✨</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">מרכז הערוצים</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">הכינו את מודעת הפרסום שלכם והתחילו ליהנות מזרם לקוחות איכותי וממוקד.</p>
+                        <div class="inline-block px-4 py-1.5 rounded-full border border-brand-gold/40 text-brand-gold-light text-xs font-bold tracking-wider uppercase bg-brand-gold/5">
+                            שטח פרסום בלעדי
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <!-- Headline -->
-        <h1 class="fade-in-up delay-100 text-5xl md:text-7xl font-black text-white mb-6 leading-tight glow-text">
-            רוצים לפרסם? <br/>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-brand-gold-light">הגעתם למקום הנכון!</span>
-        </h1>
-
-        <!-- Subheadline -->
-        <p class="fade-in-up delay-200 text-lg md:text-xl text-gray-300 max-w-2xl mb-10 leading-relaxed">
-            הגעו ישירות למסכים של קהל יעד איכותי דרך התוסף <strong class="text-white text-xl">"מרכז הערוצים"</strong>. מודעות שמופיעות ברגע הנכון, לצד עדכוני ההודעות והתוכן הרלוונטי, מבטיחות אחוזי המרה גבוהים במיוחד.
-        </p>
-
-        <div class="fade-in-up delay-300 w-full max-w-3xl bg-gradient-to-br from-brand-dark to-[#1a1d24] border border-brand-gold/30 rounded-2xl p-8 mb-12 shadow-[0_0_30px_rgba(212,175,55,0.1)] relative overflow-hidden group hover:shadow-[0_0_50px_rgba(212,175,55,0.25)] transition-all duration-500">
-            <!-- Decorative corner accent -->
-            <div class="absolute top-0 right-0 w-16 h-16 bg-brand-gold rotate-45 transform translate-x-8 -translate-y-8 opacity-20 group-hover:scale-150 group-hover:opacity-30 transition-all duration-700"></div>
+        <!-- Launch Offer Section -->
+        <div class="reveal delay-500 w-full mt-24 relative group">
             
-            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4 transition-transform duration-300 group-hover:scale-105">
-                🎉 מבצע השקה מיוחד!
-            </h2>
-            <p class="text-gray-400 mb-6 text-lg relative z-10">
-                לרגל השקת שטחי הפרסום בתוסף <span class="text-white font-medium">מרכז הערוצים</span>, אנו מציעים <strong class="text-brand-gold">מחירי היכרות חסרי תקדים ומוזלים ממש</strong> למפרסמים הראשונים. זו ההזדמנות שלכם לשריין חשיפה מקסימלית בעלות מינימלית.
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center relative z-10">
-                <div class="bg-black/30 rounded-xl p-4 border border-white/5 hover-lift">
-                    <div class="text-brand-gold text-3xl mb-3 drop-shadow-md">👁️</div>
-                    <div class="font-bold text-white">חשיפה יומיומית</div>
-                    <div class="text-sm text-gray-500">למשתמשים פעילים</div>
+            <!-- Animated background glow for the container -->
+            <div class="absolute -inset-1 bg-gradient-to-r from-brand-gold/20 via-brand-gold-light/20 to-brand-gold/20 rounded-3xl blur opacity-30 group-hover:opacity-70 transition duration-1000 group-hover:duration-200 animate-shimmer" style="background-size: 200% auto;"></div>
+            
+            <div class="relative w-full glass-card bg-brand-card/80 rounded-3xl p-8 md:p-12 overflow-hidden border border-white/10">
+                <!-- Decorative Corner Accents -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-gold/10 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-brand-gold-light/10 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
+                
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <div class="inline-block mb-4 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-bold tracking-wide">
+                        לזמן מוגבל בלבד
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-black text-white mb-5">
+                        🎉 מבצע השקה <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-200">מיוחד!</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg md:text-xl relative z-10 leading-relaxed font-light">
+                        לרגל השקת שטחי הפרסום החדשים בתוסף <span class="text-white font-medium">"מרכז הערוצים"</span>, אנו מציעים <strong class="text-brand-gold font-bold">מחירי היכרות חסרי תקדים</strong> למפרסמים הראשונים שיצטרפו אלינו.
+                    </p>
                 </div>
-                <div class="bg-black/30 rounded-xl p-4 border border-white/5 hover-lift">
-                    <div class="text-brand-gold text-3xl mb-3 drop-shadow-md">🎯</div>
-                    <div class="font-bold text-white">מיקוד מדויק</div>
-                    <div class="text-sm text-gray-500">לקהל מעורב ופעיל</div>
-                </div>
-                <div class="bg-black/30 rounded-xl p-4 border border-white/5 hover-lift">
-                    <div class="text-brand-gold text-3xl mb-3 drop-shadow-md">💰</div>
-                    <div class="font-bold text-white">ROI מנצח</div>
-                    <div class="text-sm text-gray-500">בזכות מחירי ההשקה</div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center relative z-10">
+                    <!-- Feature Card 1 -->
+                    <div class="glass-card rounded-2xl p-8 hover-glow-lift group/card">
+                        <div class="w-16 h-16 mx-auto bg-gradient-to-br from-gray-800 to-black rounded-full flex items-center justify-center mb-5 border border-white/5 shadow-inner group-hover/card:border-brand-gold/40 transition-colors">
+                            <span class="text-2xl drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">👁️</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-white mb-2 group-hover/card:text-brand-gold-light transition-colors">חשיפה יומיומית</h3>
+                        <p class="text-gray-400 font-light leading-relaxed">חשיפה ישירה מול קהל משתמשים קבוע ופעיל בכל יום</p>
+                    </div>
+                    
+                    <!-- Feature Card 2 -->
+                    <div class="glass-card rounded-2xl p-8 hover-glow-lift group/card relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-b from-brand-gold/5 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-500"></div>
+                        <div class="w-16 h-16 mx-auto bg-gradient-to-br from-gray-800 to-black rounded-full flex items-center justify-center mb-5 border border-white/5 shadow-inner group-hover/card:border-brand-gold/40 transition-colors relative z-10">
+                            <span class="text-2xl drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">🎯</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-white mb-2 group-hover/card:text-brand-gold-light transition-colors relative z-10">מיקוד מנצח</h3>
+                        <p class="text-gray-400 font-light leading-relaxed relative z-10">הצגת המודעה מול קהל יעד מעורב המחפש תוכן איכותי</p>
+                    </div>
+                    
+                    <!-- Feature Card 3 -->
+                    <div class="glass-card rounded-2xl p-8 hover-glow-lift group/card">
+                        <div class="w-16 h-16 mx-auto bg-gradient-to-br from-gray-800 to-black rounded-full flex items-center justify-center mb-5 border border-white/5 shadow-inner group-hover/card:border-brand-gold/40 transition-colors">
+                            <span class="text-2xl drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">💎</span>
+                        </div>
+                        <h3 class="font-bold text-xl text-white mb-2 group-hover/card:text-brand-gold-light transition-colors">מחיר חסר תקדים</h3>
+                        <p class="text-gray-400 font-light leading-relaxed">חבילות היכרות זולות ומשתלמות במיוחד לזמן מוגבל</p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div id="contact" class="fade-in-up delay-400 flex flex-col sm:flex-row gap-4 w-full justify-center">
-            <a href="mailto:mytovmail@gmail.com?subject=מתעניין בפרסום בתוסף מרכז הערוצים&body=שלום רב,%0D%0Aאשמח לקבל פרטים נוספים אודות אפשרויות הפרסום בתוסף 'מרכז הערוצים' ומחירי ההשקה.%0D%0A%0D%0Aשם:%0D%0Aטלפון:" 
-               class="pulse-glow group relative inline-flex items-center justify-center px-8 py-4 font-bold text-brand-dark bg-gradient-to-r from-brand-gold to-brand-gold-light rounded-full overflow-hidden transition-all duration-300 hover:scale-110 hover:shadow-[0_0_25px_rgba(212,175,55,0.6)]">
-                <span class="relative z-10 flex items-center gap-2 text-lg">
-                    <span>שלחו לי פרטים למייל</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform transition-transform group-hover:-translate-x-1" viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                    </svg>
-                </span>
-                <!-- Shine effect -->
-                <div class="absolute inset-0 h-full w-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
-            </a>
-            
-            <div class="flex items-center justify-center px-8 py-4 rounded-full border border-gray-700 bg-black/20 text-gray-300">
-                או במייל: <strong class="ml-2 mr-2 text-white select-all">mytovmail@gmail.com</strong>
-            </div>
-        </div>
     </main>
 
-    <footer class="relative z-10 border-t border-white/10 mt-12 py-6 text-center text-gray-500 text-sm">
-        <p>© <span id="year"></span> כל הזכויות שמורות. פרסום בתוסף הכרום.</p>
+    <footer class="relative z-10 border-t border-white/5 mt-auto py-8 text-center bg-black/20 backdrop-blur-sm w-full">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-gray-400 text-sm">מרכז הערוצים - פלטפורמת פרסום</span>
+            </div>
+            <p class="text-gray-500 text-sm">© <span id="year"></span> כל הזכויות שמורות. פרסום בתוסף "מרכז הערוצים".</p>
+        </div>
     </footer>
 
     <script>
-        // Set current year in footer
+        // Set current year dynamically in footer
         document.getElementById('year').textContent = new Date().getFullYear();
         
-        // Define keyframe for shimmer effect inline for Tailwind
-        const style = document.createElement('style');
-        style.innerHTML = `
-            @keyframes shimmer {
-                100% { transform: translateX(100%); }
-            }
-        `;
-        document.head.appendChild(style);
+        // Optional: Intersection Observer to trigger reveal animations on scroll
+        // (Currently they trigger on load via delays, but this makes it robust if content gets longer)
+        document.addEventListener("DOMContentLoaded", function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        });
     </script>
 </body>
 </html>
